@@ -1,0 +1,48 @@
+AULACHAT 2.0 — chat online sin Firebase
+========================================
+
+Esta versión usa Node.js + Socket.IO. No necesita Firebase ni claves/API keys.
+Incluye acceso por apodo, salas, mensajes en directo y lista de usuarios conectados.
+
+IMPORTANTE: el servidor guarda los últimos 100 mensajes de cada sala en memoria.
+Si el hosting reinicia o duerme el servidor, esos mensajes se pierden. El plan gratuito
+de algunos hostings también puede suspender el servicio tras inactividad y tener límites.
+No es un chat privado/cifrado: no compartas datos personales ni contraseñas. Los apodos
+no están verificados: cualquiera puede usar el mismo nombre que otra persona.
+
+PUBLICAR EN INTERNET (Render + GitHub)
+--------------------------------------
+Necesitas una cuenta de GitHub y una cuenta de Render. Puede que la plataforma exija
+edad mínima o autorización de un adulto según sus condiciones.
+
+1. Descarga y descomprime AulaChat2.zip.
+2. Crea un repositorio nuevo en GitHub.
+3. Sube TODOS los archivos y carpetas de este proyecto al repositorio:
+   - package.json
+   - server.js
+   - render.yaml
+   - carpeta public/ con index.html
+4. Entra en https://render.com/ y crea una cuenta.
+5. Pulsa New > Blueprint (o New Web Service si Blueprint no aparece).
+6. Conecta GitHub y selecciona el repositorio que acabas de crear.
+7. Render detectará render.yaml. Confirma la creación del servicio.
+8. Cuando termine el despliegue, Render te dará una URL del tipo:
+   https://aulachat-xxxx.onrender.com
+9. Comparte ESA URL con tus amigos. Todos entrarán a la misma sala online.
+
+PRUEBA EN TU ORDENADOR
+----------------------
+Instala Node.js 18 o superior. Abre una terminal en esta carpeta y ejecuta:
+  npm install
+  npm start
+Abre http://localhost:3000
+
+CARACTERÍSTICAS Y LÍMITES
+-------------------------
+- Los mensajes se transmiten entre dispositivos mediante el servidor.
+- Las salas son compartidas por todos los visitantes de la misma instalación.
+- Historial temporal: últimos 100 mensajes por sala, en memoria.
+- Si el servicio gratuito duerme/reinicia, puede tardar en despertar y se borra el historial.
+- No hay contraseña, recuperación de cuenta, identidad verificada ni mensajes privados.
+- Es un prototipo para grupos pequeños; no incluye moderación avanzada, reportes ni bloqueo.
+- Respeta las normas del centro y usa el chat solo donde esté permitido.

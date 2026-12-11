@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10172b">
+<title>AulaChat — Tu clase conectada</title>
+<style>
+:root{--bg:#0b1020;--panel:#111a2e;--panel2:#1a2742;--line:#293957;--txt:#f2f5ff;--muted:#9baaca;--purple:#7969ff;--blue:#528dff;--green:#57d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#20275b 0,transparent 42%),var(--bg);color:var(--txt);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer;border:0}.hide{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:22px}.login{width:min(450px,100%);background:#111a2ef2;border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:0 25px 90px #0008}.brand{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:850}.logo{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#897bff,#4b91ff);font-size:23px;box-shadow:0 8px 26px #645dff55}
+h1{font-size:37px;line-height:1.04;letter-spacing:-1.5px;margin:29px 0 11px}.grad{background:linear-gradient(90deg,#aaa1ff,#78b5ff);-webkit-background-clip:text;background-clip:text;color:transparent}.sub{color:var(--muted);margin:0 0 25px}.label{display:block;color:#bbc7e2;font-size:11px;font-weight:800;letter-spacing:.13em;margin-bottom:8px}input{width:100%;border:1px solid #304160;background:#0b1427;color:white;padding:14px 15px;border-radius:13px;outline:none}input:focus{border-color:#887cff;box-shadow:0 0 0 3px #887cff22}.primary{background:linear-gradient(100deg,var(--purple),var(--blue));color:white;font-weight:800;padding:14px 17px;border-radius:13px}.login .primary{width:100%;margin-top:13px}.error{color:#ff9999;font-size:13px;min-height:20px;margin-top:8px}.fine{color:#8292b4;font-size:12px;margin-top:17px}
+.layout{height:100vh;min-height:580px;max-width:1550px;margin:auto;padding:15px;display:grid;grid-template-columns:265px 1fr;gap:14px}aside,.chat{background:#111a2ef2;border:1px solid var(--line);border-radius:22px;min-height:0}aside{padding:17px;display:flex;flex-direction:column}.side-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px}.brand-sm{display:flex;align-items:center;gap:10px;font-weight:850}.brand-sm .logo{width:36px;height:36px;border-radius:12px;font-size:18px}.tag{font-size:10px;color:#a8a0ff;border:1px solid #514a9c;border-radius:30px;padding:4px 8px}.profile{display:flex;gap:10px;align-items:center;background:#1a2742;padding:11px;border-radius:14px;margin-bottom:24px}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8374ff,#4b91ff);font-weight:850;flex:none}.profile b{display:block}.profile small{font-size:11px;color:var(--green)}.section{font-size:10px;letter-spacing:.15em;font-weight:850;color:#8392b2;margin:0 0 10px}.rooms{display:grid;gap:5px}.room{background:transparent;color:#cbd5ed;text-align:left;padding:10px;border-radius:11px;display:flex;gap:9px;align-items:center}.room:hover,.room.active{background:#263657;color:white}.hash{color:#9a91ff;font-weight:900}.add{margin-top:10px;padding:10px;background:#0f192d;border:1px dashed #3b4d70;color:#aebde0;border-radius:11px;text-align:left}.bottom{margin-top:auto;color:#7f8eae;font-size:11px}.bottom button{background:none;color:#b9c5df;text-decoration:underline;padding:0}
+.chat{display:flex;flex-direction:column;overflow:hidden}.chat-head{padding:17px 21px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.room-name{font-weight:850;font-size:17px}.room-desc{font-size:12px;color:var(--muted)}.live{font-size:12px;color:#8ce5b8;white-space:nowrap}.main-body{display:grid;grid-template-columns:1fr 190px;flex:1;min-height:0}.messages{overflow:auto;padding:21px;display:flex;flex-direction:column;gap:15px}.empty{margin:auto;text-align:center;color:#8e9dbc}.empty .star{font-size:38px;color:#9a90ff}.message{display:flex;gap:10px;max-width:min(760px,94%)}.message.mine{align-self:flex-end;flex-direction:row-reverse}.message .avatar{width:32px;height:32px;font-size:12px}.wrap{min-width:0}.meta{font-size:12px;color:#9cacca;margin:0 0 5px 2px;display:flex;gap:9px}.mine .meta{justify-content:flex-end}.bubble{padding:10px 13px;border:1px solid #2c3c5b;background:#1b2a47;border-radius:4px 15px 15px 15px;white-space:pre-wrap;overflow-wrap:anywhere}.mine .bubble{background:#403d83;border-color:#5c58aa;border-radius:15px 4px 15px 15px}
+.members{border-left:1px solid var(--line);padding:17px 13px;overflow:auto}.member-title{font-size:10px;letter-spacing:.13em;color:#8594b4;font-weight:850;margin-bottom:13px}.member{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:12px;color:#d0d9ed;overflow-wrap:anywhere}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none}.composer{border-top:1px solid var(--line);padding:14px 17px;display:flex;gap:10px}.composer input{flex:1}.send{background:linear-gradient(100deg,var(--purple),var(--blue));color:white;font-weight:800;border-radius:12px;padding:0 18px}.note{font-size:10px;color:#7888a9;padding:0 19px 10px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#263653;border:1px solid #53688f;border-radius:12px;padding:10px 15px;z-index:9;max-width:90%;text-align:center}
+@media(max-width:760px){.layout{padding:0;gap:0;grid-template-columns:1fr;height:100dvh}.layout aside{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 12px;min-height:auto}.side-top{margin:0 0 8px}.side-top .tag,.profile,.section,.bottom{display:none}.rooms{display:flex;overflow:auto}.room{white-space:nowrap;padding:8px 10px}.add{margin:0 0 0 7px;white-space:nowrap;padding:8px 10px}.chat{border:0;border-radius:0}.main-body{grid-template-columns:1fr}.members{display:none}.chat-head{padding:12px 15px}.messages{padding:14px}.composer{padding:10px}.note{display:none}}
+</style>
+</head>
+<body>
+<section id="login" class="login-wrap"><div class="login">
+ <div class="brand"><div class="logo">✦</div>AulaChat</div>
+ <h1>Tu clase,<br><span class="grad">conectada.</span></h1>
+ <p class="sub">Entra con tu apodo y habla con tu grupo en tiempo real.</p>
+ <label class="label" for="username">TU NOMBRE DE USUARIO</label>
+ <input id="username" maxlength="20" placeholder="Ej. Alex23" autocomplete="nickname">
+ <button id="enter" class="primary">Entrar al chat&nbsp; →</button><div id="error" class="error"></div>
+ <div class="fine">Sin contraseña. Usa un apodo y evita compartir datos personales.</div>
+</div></section>
+<main id="app" class="layout hide">
+ <aside><div class="side-top"><div class="brand-sm"><div class="logo">✦</div>AulaChat</div><span class="tag">EN DIRECTO</span></div>
+  <div class="profile"><div id="myAvatar" class="avatar">A</div><div><b id="myName">Usuario</b><small>● Conectado</small></div></div>
+  <p class="section">TUS SALAS</p><div id="rooms" class="rooms"></div><button id="addRoom" class="add">＋ Crear una sala</button>
+  <div class="bottom">AulaChat · Respeta a los demás<br><button id="logout">Salir</button></div>
+ </aside>
+ <section class="chat"><header class="chat-head"><div><div id="roomTitle" class="room-name"># general</div><div class="room-desc">Un espacio para tu grupo</div></div><div class="live">● Conectado al servidor</div></header>
+  <div class="main-body"><div id="messages" class="messages"><div class="empty"><div class="star">✦</div><b>¡Bienvenido!</b><div>Escribe el primer mensaje.</div></div></div>
+   <div class="members"><div class="member-title">EN ESTA SALA</div><div id="memberList"></div></div>
+  </div>
+  <div class="composer"><input id="message" maxlength="500" placeholder="Escribe un mensaje..." autocomplete="off"><button id="send" class="send">Enviar</button></div>
+  <div class="note">No compartas contraseñas, direcciones ni información privada. Los mensajes se conservan solo mientras el servidor está activo.</div>
+ </section>
+</main><div id="toast" class="toast hide"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const $=id=>document.getElementById(id);let socket,username="",activeRoom="general",knownRooms=["general","recreo","deberes"];
+const initial=s=>(s.trim()[0]||"?").toUpperCase();
+function toast(t){$("toast").textContent=t;$("toast").classList.remove("hide");setTimeout(()=>$("toast").classList.add("hide"),2400)}
+function drawRooms(){ $("rooms").innerHTML="";knownRooms.forEach(r=>{const b=document.createElement("button");b.className="room"+(r===activeRoom?" active":"");b.innerHTML='<span class="hash">#</span>';const span=document.createElement("span");span.textContent=r;b.append(span);b.onclick=()=>switchRoom(r);$("rooms").append(b)})}
+function drawMessage(m){const empty=$("messages").querySelector(".empty");if(empty)empty.remove();const row=document.createElement("div");row.className="message"+(m.name===username?" mine":"");const av=document.createElement("div");av.className="avatar";av.textContent=initial(m.name);const wrap=document.createElement("div");wrap.className="wrap";const meta=document.createElement("div");meta.className="meta";const name=document.createElement("b");name.textContent=m.name;const time=document.createElement("span");time.textContent=new Date(m.time).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});meta.append(name,time);const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=m.text;wrap.append(meta,bubble);row.append(av,wrap);$("messages").append(row);$("messages").scrollTop=$("messages").scrollHeight}
+function showHistory(list){$("messages").innerHTML="";if(!list.length){$("messages").innerHTML='<div class="empty"><div class="star">✦</div><b>¡Empieza la conversación!</b><div>Los mensajes nuevos aparecerán aquí.</div></div>';return}list.forEach(drawMessage)}
+function updatePresence(list){$("memberList").innerHTML="";const title=document.querySelector(".member-title");title.textContent="EN ESTA SALA · "+list.length;list.forEach(u=>{const row=document.createElement("div");row.className="member";const dot=document.createElement("span");dot.className="dot";const label=document.createElement("span");label.textContent=u.name;row.append(dot,label);$("memberList").append(row)})}
+function joinRoom(room){activeRoom=room;drawRooms();$("roomTitle").textContent="# "+room;$("memberList").innerHTML="";socket.emit("switch-room",room,res=>{if(!res?.ok)toast(res?.error||"No se pudo entrar en la sala")})}
+function switchRoom(room){if(room===activeRoom)return;joinRoom(room)}
+function enter(){const n=$("username").value.trim().replace(/\s+/g," ");if(!/^[\p{L}\p{N}_ -]{2,20}$/u.test(n)){$("error").textContent="Escribe un apodo de 2 a 20 caracteres.";return}
+ username=n;$("enter").disabled=true;$("error").textContent="Conectando…";socket=io();socket.on("connect",()=>{socket.emit("join",{name:username,room:"general"},res=>{if(!res?.ok){$("error").textContent=res?.error||"No se pudo entrar";socket.disconnect();$("enter").disabled=false;return}knownRooms=res.rooms||knownRooms;activeRoom="general";$("myName").textContent=username;$("myAvatar").textContent=initial(username);$("login").classList.add("hide");$("app").classList.remove("hide");drawRooms()})});
+ socket.on("connect_error",()=>{$("error").textContent="No se pudo conectar. Inténtalo de nuevo."; $("enter").disabled=false});
+ socket.on("history",showHistory);socket.on("chat-message",drawMessage);socket.on("presence",updatePresence);
+ socket.on("disconnect",()=>{if(!$("app").classList.contains("hide"))toast("Se perdió la conexión. Reconectando…")});
+}
+function send(){const v=$("message").value.trim();if(!v)return;socket.emit("chat-message",v,res=>{if(res?.ok)$("message").value="";else toast(res?.error||"No se pudo enviar")});}
+$("enter").onclick=enter;$("username").addEventListener("keydown",e=>{if(e.key==="Enter")enter()});$("send").onclick=send;$("message").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+$("addRoom").onclick=()=>{const name=prompt("Nombre de la sala (letras, números, - o _):");if(!name)return;socket.emit("create-room",name,res=>{if(!res?.ok)return toast(res?.error||"Error");knownRooms=res.rooms;drawRooms();joinRoom(res.room)})};
+$("logout").onclick=()=>{if(socket)socket.disconnect();$("app").classList.add("hide");$("login").classList.remove("hide");$("enter").disabled=false;$("error").textContent="";$("username").value=username};
+</script>
+</body></html>
